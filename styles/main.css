@@ -1,0 +1,192 @@
+/* ── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; background: #0a0a0f; color: #e0e0e0; }
+
+/* ── App Grid ─────────────────────────────────────── */
+#app {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    grid-template-rows: 1fr 160px;
+    height: 100vh;
+    gap: 0;
+}
+
+#viewport {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    overflow: hidden;
+    background: #111118;
+}
+#viewport canvas { display: block; }
+
+/* ── Controls Sidebar ─────────────────────────────── */
+#controls {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding: 14px;
+    overflow-y: auto;
+    background: #14141e;
+    border-left: 1px solid #2a2a3a;
+}
+#controls h1 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    color: #8ab4f8;
+    letter-spacing: 0.03em;
+}
+#controls h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+    margin-bottom: 6px;
+}
+#controls h2 small { text-transform: none; letter-spacing: 0; color: #666; }
+
+.ctrl-group {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #1e1e2e;
+}
+.ctrl-group:last-child { border-bottom: none; }
+
+.ctrl-group label {
+    display: block;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+    color: #bbb;
+}
+.ctrl-group label span { float: right; color: #8ab4f8; font-variant-numeric: tabular-nums; }
+
+.ctrl-group select,
+.ctrl-group input[type="range"] {
+    width: 100%;
+    margin-top: 2px;
+}
+.ctrl-group select {
+    background: #1e1e2e;
+    color: #ddd;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.82rem;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    height: 6px;
+    background: #2a2a3a;
+    border-radius: 3px;
+    outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #8ab4f8;
+    cursor: pointer;
+}
+
+/* Radio rows */
+.radio-row { display: flex; gap: 12px; }
+.radio-row label { font-size: 0.82rem; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+
+/* Buttons */
+.btn-primary {
+    padding: 6px 14px;
+    border: 1px solid #3a3a5a;
+    border-radius: 5px;
+    background: #1e1e2e;
+    color: #e0e0e0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.15s;
+}
+.btn-primary:hover:not(:disabled) { background: #2a2a4a; }
+.btn-primary:disabled { opacity: 0.4; cursor: default; }
+
+/* Mode Grid */
+#mode-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+}
+#mode-grid button {
+    padding: 4px 0;
+    font-size: 0.7rem;
+    border: 1px solid #333;
+    border-radius: 3px;
+    background: #1a1a28;
+    color: #aaa;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+}
+#mode-grid button:hover { border-color: #5588cc; }
+#mode-grid button.active {
+    background: #283858;
+    border-color: #8ab4f8;
+    color: #fff;
+}
+
+/* Presets */
+.preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.preset-row button {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border: 1px solid #333;
+    border-radius: 3px;
+    background: #1a1a28;
+    color: #aaa;
+    cursor: pointer;
+}
+.preset-row button:hover { background: #283858; border-color: #8ab4f8; color: #fff; }
+
+/* Status messages */
+.status-msg { font-size: 0.78rem; padding: 4px 0; }
+.status-msg.error { color: #f28b82; }
+.status-msg.ok { color: #81c995; }
+.hidden { display: none !important; }
+
+/* ── Spectrogram ──────────────────────────────────── */
+#spectrogram-container {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    background: #0d0d14;
+    border-top: 1px solid #2a2a3a;
+    overflow: hidden;
+}
+#spectrogram-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+#spectrogram-labels {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 50px;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 4px;
+    font-size: 0.65rem;
+    color: #666;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 700px) {
+    #app {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 160px auto;
+    }
+    #controls {
+        grid-column: 1;
+        grid-row: 3;
+        border-left: none;
+        border-top: 1px solid #2a2a3a;
+        max-height: 50vh;
+    }
+    #spectrogram-container { grid-column: 1; grid-row: 2; }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chladni Plate — Standing Wave Simulator</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 3D / 2D Viewport -->
+        <div id="viewport"></div>
+
+        <!-- Controls Sidebar -->
+        <aside id="controls">
+            <h1>Chladni Plate</h1>
+
+            <!-- Audio Source -->
+            <section class="ctrl-group">
+                <h2>Audio Source</h2>
+                <div class="radio-row">
+                    <label><input type="radio" name="source" value="oscillator" checked> Oscillator</label>
+                    <label><input type="radio" name="source" value="mic"> Microphone</label>
+                </div>
+                <p id="mic-status" class="status-msg hidden"></p>
+            </section>
+
+            <!-- Play / Stop -->
+            <section class="ctrl-group">
+                <button id="btn-play" class="btn-primary">&#9654; Play</button>
+                <button id="btn-stop" class="btn-primary" disabled>&#9632; Stop</button>
+            </section>
+
+            <!-- Oscillator Controls -->
+            <section id="osc-controls" class="ctrl-group">
+                <h2>Oscillator</h2>
+                <label>Waveform
+                    <select id="waveform">
+                        <option value="sine" selected>Sine</option>
+                        <option value="square">Square</option>
+                        <option value="triangle">Triangle</option>
+                        <option value="sawtooth">Sawtooth</option>
+                    </select>
+                </label>
+                <label>Frequency <span id="freq-val">110 Hz</span>
+                    <input id="freq-slider" type="range" min="20" max="2000" value="110" step="1">
+                </label>
+                <label>Volume <span id="vol-val">50%</span>
+                    <input id="vol-slider" type="range" min="0" max="100" value="50" step="1">
+                </label>
+            </section>
+
+            <!-- Mic Controls -->
+            <section id="mic-controls" class="ctrl-group hidden">
+                <h2>Microphone</h2>
+                <label>Sensitivity <span id="mic-sens-val">100%</span>
+                    <input id="mic-sens-slider" type="range" min="10" max="300" value="100" step="1">
+                </label>
+            </section>
+
+            <!-- Mode Grid -->
+            <section class="ctrl-group">
+                <h2>Mode Selector <small>(m, n)</small></h2>
+                <div id="mode-grid"></div>
+            </section>
+
+            <!-- Presets -->
+            <section class="ctrl-group">
+                <h2>Presets</h2>
+                <div id="presets" class="preset-row">
+                    <button data-m="1" data-n="1">(1,1)</button>
+                    <button data-m="2" data-n="3">(2,3)</button>
+                    <button data-m="3" data-n="3">(3,3)</button>
+                    <button data-m="4" data-n="5">(4,5)</button>
+                </div>
+            </section>
+
+            <!-- View Toggle -->
+            <section class="ctrl-group">
+                <h2>View</h2>
+                <div class="radio-row">
+                    <label><input type="radio" name="view" value="3d" checked> 3D Surface</label>
+                    <label><input type="radio" name="view" value="2d"> 2D Chladni</label>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Spectrogram -->
+        <div id="spectrogram-container">
+            <canvas id="spectrogram"></canvas>
+            <div id="spectrogram-labels"></div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
